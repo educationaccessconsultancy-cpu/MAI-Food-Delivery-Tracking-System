@@ -1,442 +1,76 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101b2b">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101b2b">
 <title>MAI FOOD PROCESSING | Enterprise Command Centre</title>
 <style>
-:root{--navy:#101b2b;--navy2:#17263a;--gold:#e6ad45;--bg:#f3f5f8;--ink:#1c2938;--muted:#718096;--line:#e4e9ef;--white:#fff;--green:#16845b;--red:#c44747;--blue:#316cba;--shadow:0 8px 24px #1522380c}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-.app{min-height:100vh;display:grid;grid-template-columns:255px 1fr}
-.sidebar{background:var(--navy);color:#dbe4ef;padding:22px 14px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh;overflow-y:auto;align-self:start}
-.brand{padding:4px 12px 18px;border-bottom:1px solid #ffffff1b}
-.brand-mark{width:38px;height:38px;border-radius:11px;background:var(--gold);color:#182437;display:grid;place-items:center;font-weight:900;font-size:19px;margin-bottom:12px}
-.brand h1{font-size:16px;line-height:1.25;margin:0;color:#fff;letter-spacing:.4px}
-.brand small{color:#aab8c9;display:block;margin-top:5px;font-size:10px;letter-spacing:1.4px}
-.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#8292a7;padding:0 12px;margin:3px 0}
-.nav{display:grid;gap:4px}
-.nav button{border:0;background:transparent;color:#c4d0de;text-align:left;padding:10px 12px;border-radius:8px;cursor:pointer;font:inherit;display:flex;align-items:center;gap:10px}
-.nav button:hover,.nav button.active{background:#ffffff14;color:#fff}
-.nav button.active{box-shadow:inset 3px 0 var(--gold)}
-.nav .ico{width:20px;text-align:center;color:var(--gold)}
-.side-foot{margin-top:auto;padding:12px;color:#93a2b5;font-size:11px;border-top:1px solid #ffffff1b}
-.main{min-width:0}
-.topbar{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:5}
-.topbar h2{margin:0;font-size:17px}
-.top-right{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px}
-.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#f8e8c9;color:#755019;font-weight:800}
-.content{padding:26px 28px;max-width:1600px;margin:auto}
-.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px}
-.page-head h2{margin:0 0 5px;font-size:23px}
-.page-head p{margin:0;color:var(--muted)}
-.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 13px;border-radius:8px;cursor:pointer;font:600 12px inherit}
-.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
-.btn.gold{background:var(--gold);border-color:var(--gold);color:#1e2937}
-.btn.danger{color:var(--red)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.grid{display:grid;gap:16px}
-.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}
-.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow);min-width:0}
-.stat-label{color:var(--muted);font-size:12px}
-.stat-value{font-size:26px;font-weight:750;margin:7px 0 3px}
-.stat-note{font-size:11px;color:var(--muted)}
-.two{grid-template-columns:1.25fr .75fr}
-.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.card h3{margin:0 0 14px;font-size:15px}
-.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
-.card-head h3{margin:0}
-.muted{color:var(--muted)}
-.table-wrap{overflow:auto}
-table{border-collapse:collapse;width:100%;min-width:650px}
-th,td{padding:11px 10px;text-align:left;border-bottom:1px solid var(--line);font-size:12px;vertical-align:middle}
-th{font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);background:#fafbfd}
-tr:last-child td{border-bottom:0}
-.pill{display:inline-block;border-radius:30px;padding:4px 8px;font-size:10px;font-weight:700;background:#eef2f7;color:#566477}
-.pill.green{background:#e4f5ed;color:#16744f}
-.pill.orange{background:#fff2dc;color:#946115}
-.pill.red{background:#fdeaea;color:#a93b3b}
-.pill.blue{background:#e8f1ff;color:#285b9c}
-.empty{padding:26px;text-align:center;color:var(--muted)}
-.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.field{display:grid;gap:5px}
-.field.full{grid-column:1/-1}
-.field label{font-size:11px;font-weight:700;color:#536174}
-.field input,.field select,.field textarea{width:100%;padding:10px;border:1px solid #dce3eb;border-radius:7px;font:inherit;background:#fff;color:var(--ink)}
-.field textarea{min-height:75px;resize:vertical}
-.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
-.search{max-width:300px;width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font:inherit}
-.map-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.7fr);gap:15px}
-.map-box{height:480px;background:#e8edf2;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid;place-items:center;color:var(--muted);text-align:center;padding:20px}
-.map-box iframe,.map-box>div{width:100%;height:100%}
-.map-placeholder{max-width:420px}
-.map-placeholder strong{display:block;color:var(--ink);font-size:16px;margin-bottom:8px}
-.notice{background:#fff7e8;border:1px solid #f1d9a8;color:#79551a;padding:12px;border-radius:8px;font-size:12px;margin-bottom:14px}
-.success-note{background:#eaf7f0;border:1px solid #ccebd9;color:#176b49;padding:10px;border-radius:8px;font-size:12px}
-.modal-backdrop{position:fixed;inset:0;background:#0b1728a8;z-index:20;display:none;align-items:center;justify-content:center;padding:16px}
-.modal-backdrop.open{display:flex}
-.modal{width:min(620px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:13px;padding:22px;box-shadow:0 25px 80px #0003}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.modal-head h3{margin:0}
-.x{border:0;background:#f0f3f6;border-radius:7px;padding:6px 10px;cursor:pointer}
-.modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
-.toast{position:fixed;right:20px;bottom:20px;background:#14243a;color:#fff;padding:12px 16px;border-radius:9px;z-index:50;display:none;box-shadow:var(--shadow)}
-.toast.show{display:block}
-.mobile-menu{display:none}
-.small{font-size:11px}
-.metric-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
-.metric-row:last-child{border:0}
-.route-item{padding:11px 0;border-bottom:1px solid var(--line)}
-.route-item:last-child{border:0}
-.route-item strong{display:block;font-size:12px}
-.route-item small{color:var(--muted)}
-.tracking-result{padding:13px;border:1px solid var(--line);border-radius:9px;margin-top:12px;background:#fafbfd}
-.tracking-event{border-left:2px solid var(--gold);padding:5px 0 9px 12px;margin-left:5px}
-.tracking-event strong{display:block;font-size:12px}
-.tracking-event small{color:var(--muted)}
-@media(max-width:1050px){.app{grid-template-columns:220px minmax(0,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
-@media(max-width:720px){.app{display:grid;grid-template-columns:154px minmax(0,1fr);min-height:100vh}.sidebar{position:sticky;top:0;inset:auto;width:auto;height:100vh;min-height:100vh;transform:none;transition:none;box-shadow:none;padding:14px 7px;gap:12px;overflow-y:auto}.brand{padding:2px 5px 12px}.brand-mark{width:30px;height:30px;font-size:16px;margin-bottom:8px}.brand h1{font-size:11px;line-height:1.25;letter-spacing:0}.brand small{font-size:7px;letter-spacing:.8px}.nav-label{font-size:8px;padding:0 5px;letter-spacing:1px}.nav{gap:3px}.nav button{font-size:9px;line-height:1.25;padding:8px 5px;gap:5px;align-items:flex-start}.nav .ico{width:15px;min-width:15px;font-size:12px}.side-foot{padding:9px 5px;font-size:8px;overflow-wrap:anywhere}.mobile-menu{display:none}.main{min-width:0;width:100%;overflow:hidden}.topbar{padding:0 9px;height:58px}.topbar h2{font-size:11px;line-height:1.2}.top-right{gap:5px}.top-right span{display:none}.avatar{width:27px;height:27px;font-size:10px}.content{padding:14px 9px;max-width:100%;overflow:hidden}.page-head{flex-direction:column;gap:10px}.page-head h2{font-size:18px}.page-head p{font-size:11px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{padding:11px}.card h3{font-size:13px}.map-layout{grid-template-columns:1fr}.map-box{height:300px}.field-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.three{grid-template-columns:1fr}.stat-value{font-size:20px}.actions{gap:6px}.btn{padding:8px 9px;font-size:10px}.toolbar{align-items:stretch;flex-direction:column}.search{max-width:none;width:100%}}
-@media(max-width:360px){.app{grid-template-columns:138px minmax(0,1fr)}.sidebar{padding-left:5px;padding-right:5px}.brand h1{font-size:10px}.nav button{font-size:8px;padding:7px 3px}.nav .ico{width:13px;min-width:13px}.content{padding-left:7px;padding-right:7px}}
+:root{--navy:#101b2b;--navy2:#17263a;--gold:#e6ad45;--bg:#f3f5f8;--ink:#1c2938;--muted:#718096;--line:#e4e9ef;--white:#fff;--green:#16845b;--red:#c44747;--blue:#316cba;--shadow:0 8px 24px #1522380c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}.app{min-height:100vh;display:grid;grid-template-columns:255px 1fr}.sidebar{background:var(--navy);color:#dbe4ef;padding:22px 14px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh;overflow-y:auto;align-self:start}.brand{padding:4px 12px 18px;border-bottom:1px solid #ffffff1b}.brand-mark{width:38px;height:38px;border-radius:11px;background:var(--gold);color:#182437;display:grid;place-items:center;font-weight:900;font-size:19px;margin-bottom:12px}.brand h1{font-size:16px;line-height:1.25;margin:0;color:#fff;letter-spacing:.4px}.brand small{color:#aab8c9;display:block;margin-top:5px;font-size:10px;letter-spacing:1.4px}.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#8292a7;padding:0 12px;margin:3px 0}.nav{display:grid;gap:4px}.nav button{border:0;background:transparent;color:#c4d0de;text-align:left;padding:10px 12px;border-radius:8px;cursor:pointer;font:inherit;display:flex;align-items:center;gap:10px}.nav button:hover,.nav button.active{background:#ffffff14;color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--gold)}.nav .ico{width:20px;text-align:center;color:var(--gold)}.side-foot{margin-top:auto;padding:12px;color:#93a2b5;font-size:11px;border-top:1px solid #ffffff1b}.main{min-width:0}.topbar{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:5}.topbar h2{margin:0;font-size:17px}.top-right{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#f8e8c9;color:#755019;font-weight:800}.content{padding:26px 28px;max-width:1600px;margin:auto}.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px}.page-head h2{margin:0 0 5px;font-size:23px}.page-head p{margin:0;color:var(--muted)}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 13px;border-radius:8px;cursor:pointer;font:600 12px inherit}.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}.btn.gold{background:var(--gold);border-color:var(--gold);color:#1e2937}.btn.danger{color:var(--red)}.btn:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow);min-width:0}.stat-label{color:var(--muted);font-size:12px}.stat-value{font-size:26px;font-weight:750;margin:7px 0 3px}.stat-note{font-size:11px;color:var(--muted)}.two{grid-template-columns:1.25fr .75fr}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card h3{margin:0 0 14px;font-size:15px}.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.card-head h3{margin:0}.muted{color:var(--muted)}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:650px}th,td{padding:11px 10px;text-align:left;border-bottom:1px solid var(--line);font-size:12px;vertical-align:middle}th{font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);background:#fafbfd}tr:last-child td{border-bottom:0}.pill{display:inline-block;border-radius:30px;padding:4px 8px;font-size:10px;font-weight:700;background:#eef2f7;color:#566477}.pill.green{background:#e4f5ed;color:#16744f}.pill.orange{background:#fff2dc;color:#946115}.pill.red{background:#fdeaea;color:#a93b3b}.pill.blue{background:#e8f1ff;color:#285b9c}.empty{padding:26px;text-align:center;color:var(--muted)}.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:700;color:#536174}.field input,.field select,.field textarea{width:100%;padding:10px;border:1px solid #dce3eb;border-radius:7px;font:inherit;background:#fff;color:var(--ink)}.field textarea{min-height:75px;resize:vertical}.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}.search{max-width:300px;width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font:inherit}.map-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.7fr);gap:15px}.map-box{height:480px;background:#e8edf2;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid;place-items:center;color:var(--muted);text-align:center;padding:20px}.map-box iframe,.map-box>div{width:100%;height:100%}.map-placeholder{max-width:420px}.map-placeholder strong{display:block;color:var(--ink);font-size:16px;margin-bottom:8px}.notice{background:#fff7e8;border:1px solid #f1d9a8;color:#79551a;padding:12px;border-radius:8px;font-size:12px;margin-bottom:14px}.success-note{background:#eaf7f0;border:1px solid #ccebd9;color:#176b49;padding:10px;border-radius:8px;font-size:12px}.modal-backdrop{position:fixed;inset:0;background:#0b1728a8;z-index:20;display:none;align-items:center;justify-content:center;padding:16px}.modal-backdrop.open{display:flex}.modal{width:min(620px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:13px;padding:22px;box-shadow:0 25px 80px #0003}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modal-head h3{margin:0}.x{border:0;background:#f0f3f6;border-radius:7px;padding:6px 10px;cursor:pointer}.modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.toast{position:fixed;right:20px;bottom:20px;background:#14243a;color:#fff;padding:12px 16px;border-radius:9px;z-index:50;display:none;box-shadow:var(--shadow)}.toast.show{display:block}.mobile-menu{display:none}.small{font-size:11px}.metric-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}.metric-row:last-child{border:0}.route-item{padding:11px 0;border-bottom:1px solid var(--line)}.route-item:last-child{border:0}.route-item strong{display:block;font-size:12px}.route-item small{color:var(--muted)}
+@media(max-width:1050px){.app{grid-template-columns:220px minmax(0,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}@media(max-width:720px){.app{display:grid;grid-template-columns:154px minmax(0,1fr);min-height:100vh}.sidebar{position:sticky;top:0;inset:auto;width:auto;height:100vh;min-height:100vh;transform:none;transition:none;box-shadow:none;padding:14px 7px;gap:12px;overflow-y:auto}.brand{padding:2px 5px 12px}.brand-mark{width:30px;height:30px;font-size:16px;margin-bottom:8px}.brand h1{font-size:11px;line-height:1.25;letter-spacing:0}.brand small{font-size:7px;letter-spacing:.8px}.nav-label{font-size:8px;padding:0 5px;letter-spacing:1px}.nav{gap:3px}.nav button{font-size:9px;line-height:1.25;padding:8px 5px;gap:5px;align-items:flex-start}.nav .ico{width:15px;min-width:15px;font-size:12px}.side-foot{padding:9px 5px;font-size:8px;overflow-wrap:anywhere}.mobile-menu{display:none}.main{min-width:0;width:100%;overflow:hidden}.topbar{padding:0 9px;height:58px}.topbar h2{font-size:11px;line-height:1.2}.top-right{gap:5px}.top-right span{display:none}.avatar{width:27px;height:27px;font-size:10px}.content{padding:14px 9px;max-width:100%;overflow:hidden}.page-head{flex-direction:column;gap:10px}.page-head h2{font-size:18px}.page-head p{font-size:11px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{padding:11px}.card h3{font-size:13px}.map-layout{grid-template-columns:1fr}.map-box{height:300px}.field-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.three{grid-template-columns:1fr}.stat-value{font-size:20px}.actions{gap:6px}.btn{padding:8px 9px;font-size:10px}.toolbar{align-items:stretch;flex-direction:column}.search{max-width:none;width:100%}}@media(max-width:360px){.app{grid-template-columns:138px minmax(0,1fr)}.sidebar{padding-left:5px;padding-right:5px}.brand h1{font-size:10px}.nav button{font-size:8px;padding:7px 3px}.nav .ico{width:13px;min-width:13px}.content{padding-left:7px;padding-right:7px}}
 </style>
 </head>
 <body>
 <div class="app">
-<aside class="sidebar" id="sidebar">
- <div class="brand"><div class="brand-mark">M</div><h1>MAI FOOD PROCESSING</h1><small>ENTERPRISE COMMAND CENTRE</small></div>
- <div><div class="nav-label">Command</div><nav class="nav" id="nav"></nav></div>
- <div class="side-foot">Operational workspace<br><strong>MAI FOOD PROCESSING</strong><br>Contact: +255 766 035 086</div>
-</aside>
-<main class="main">
- <header class="topbar"><div style="display:flex;align-items:center"><button class="mobile-menu" onclick="toggleSidebar()">☰</button><h2 id="topTitle">Executive Command Centre</h2></div><div class="top-right"><span id="today"></span><div class="avatar">MF</div></div></header>
- <section class="content" id="content"></section>
-</main>
+<aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-mark">M</div><h1>MAI FOOD PROCESSING</h1><small>ENTERPRISE COMMAND CENTRE</small></div>
+<div><div class="nav-label">Command</div><nav class="nav" id="nav"></nav></div>
+<div class="side-foot">Operational workspace<br><strong>MAI FOOD PROCESSING</strong><br>Contact: +255 766 035 086</div></aside>
+<main class="main"><header class="topbar"><div style="display:flex;align-items:center"><button class="mobile-menu" onclick="toggleSidebar()">☰</button><h2 id="topTitle">Executive Command Centre</h2></div><div class="top-right"><span id="today"></span><div class="avatar">MF</div></div></header><section class="content" id="content"></section></main>
 </div>
-<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()">
- <div class="modal"><div class="modal-head"><h3 id="modalTitle">Add record</h3><button class="x" onclick="closeModal()">✕</button></div><form id="recordForm"><div class="field-grid" id="modalFields"></div><div class="modal-foot"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" type="submit">Save record</button></div></form></div>
-</div>
-<div class="toast" id="toast"></div>
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h3 id="modalTitle">Add record</h3><button class="x" onclick="closeModal()">✕</button></div><form id="recordForm"><div class="field-grid" id="modalFields"></div><div class="modal-foot"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" type="submit">Save record</button></div></form></div></div><div class="toast" id="toast"></div>
 <script>
 'use strict';
 const STORAGE_KEY='mai_food_processing_enterprise_v1';
-const MAPS_API_KEY='YOUR_GOOGLE_MAPS_API_KEY';
+const MAPS_API_KEY='YOUR_GOOGLE_MAPS_API_KEY'; // Replace with a restricted Google Maps Platform API key.
 const BUSINESS_PHONE='+255 766 035 086';
-const MODULES=[
- ['dashboard','⌂','Executive Command Centre'],['products','▦','Product Catalogue'],['customers','♙','Customer Registry'],['orders','▤','Sales & Orders'],['wholesale','▣','Wholesale Desk'],['marketing','◉','Marketing Centre'],['production','⚙','Production Control'],['inventory','▧','Inventory'],['distribution','➤','Distribution & Fleet'],['finance','₮','Finance & Accounts'],['reports','▥','Reports & Analytics'],['settings','⚑','Business Settings']
-];
-const emptyDB={
- products:[
-  {id:'P001',name:'Economy Burger',category:'Burger',unit:'Piece',price:0,stock:0,status:'Active'},
-  {id:'P002',name:'Classic Burger',category:'Burger',unit:'Piece',price:0,stock:0,status:'Active'},
-  {id:'P003',name:'Double Burger',category:'Burger',unit:'Piece',price:0,stock:0,status:'Active'},
-  {id:'P004',name:'Signature Burger',category:'Burger',unit:'Piece',price:0,stock:0,status:'Active'},
-  {id:'P005',name:'Grand Burger',category:'Burger',unit:'Piece',price:0,stock:0,status:'Active'},
-  {id:'P006',name:'Beef Patties',category:'Patty',unit:'Piece',price:0,stock:0,status:'Active'},
-  {id:'P007',name:'Chicken Patties',category:'Patty',unit:'Piece',price:0,stock:0,status:'Active'},
-  {id:'P008',name:'Vegetable Patties',category:'Patty',unit:'Piece',price:0,stock:0,status:'Active'},
-  {id:'P009',name:'Chapati Burger Rolls',category:'Bakery',unit:'Piece',price:0,stock:0,status:'Active'}
- ],
- customers:[],orders:[],wholesale:[],marketing:[],production:[],inventory:[],
- deliveries:[],deliveryEvents:[],drivers:[],vehicles:[],transactions:[],
- branches:['Tegeta Kibahaoni','Bunju','Kijitonyama'],
- settings:{businessName:'MAI FOOD PROCESSING',phone:BUSINESS_PHONE,instagram:'@maifoodprocessing',currency:'TSh',mapsKey:''}
-};
-let db=loadDB(),current='dashboard',editing=null,formModule=null;
-let map=null,geocoder=null,directionsService=null,directionsRenderer=null,markers=[];
-let selectedDeliveryId=null;
-
-function loadDB(){
- try{
-  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
-  if(!saved)return structuredClone(emptyDB);
-  const merged={...structuredClone(emptyDB),...saved,settings:{...emptyDB.settings,...(saved.settings||{})}};
-  ['products','customers','orders','wholesale','marketing','production','inventory','deliveries','deliveryEvents','drivers','vehicles','transactions'].forEach(k=>{if(!Array.isArray(merged[k]))merged[k]=[]});
-  merged.production=merged.production.map(p=>({...p,pieces:p.pieces??p.quantity??0,unit:p.unit||'Piece'}));
-  merged.deliveries=merged.deliveries.map(d=>({...d,trackingRef:d.trackingRef||makeTrackingRef(),pieces:d.pieces??d.quantity??0,unit:d.unit||'Piece'}));
-  return merged;
- }catch(e){return structuredClone(emptyDB)}
-}
+const MODULES=[['dashboard','⌂','Executive Command Centre'],['products','▦','Product Catalogue'],['customers','♙','Customer Registry'],['orders','▤','Sales & Orders'],['wholesale','▣','Wholesale Desk'],['marketing','◉','Marketing Centre'],['production','⚙','Production Control'],['inventory','▧','Inventory'],['distribution','➤','Distribution & Fleet'],['finance','₮','Finance & Accounts'],['reports','▥','Reports & Analytics'],['settings','⚑','Business Settings']];
+const emptyDB={products:[{id:'P001',name:'Economy Burger',category:'Burger',unit:'Piece',price:0,stock:0,status:'Active'},{id:'P002',name:'Classic Burger',category:'Burger',unit:'Piece',price:0,stock:0,status:'Active'},{id:'P003',name:'Double Burger',category:'Burger',unit:'Piece',price:0,stock:0,status:'Active'},{id:'P004',name:'Signature Burger',category:'Burger',unit:'Piece',price:0,stock:0,status:'Active'},{id:'P005',name:'Grand Burger',category:'Burger',unit:'Piece',price:0,stock:0,status:'Active'},{id:'P006',name:'Beef Patties',category:'Patty',unit:'Piece',price:0,stock:0,status:'Active'},{id:'P007',name:'Chicken Patties',category:'Patty',unit:'Piece',price:0,stock:0,status:'Active'},{id:'P008',name:'Vegetable Patties',category:'Patty',unit:'Piece',price:0,stock:0,status:'Active'},{id:'P009',name:'Chapati Burger Rolls',category:'Bakery',unit:'Piece',price:0,stock:0,status:'Active'}],customers:[],orders:[],wholesale:[],marketing:[],production:[],inventory:[],deliveries:[],drivers:[],vehicles:[],transactions:[],branches:['Tegeta Kibahaoni','Bunju','Kijitonyama'],settings:{businessName:'MAI FOOD PROCESSING',phone:BUSINESS_PHONE,instagram:'@maifoodprocessing',currency:'TSh',mapsKey:''}};
+let db=loadDB(),current='dashboard',editing=null,formModule=null,map=null,geocoder=null,directionsService=null,directionsRenderer=null,markers=[];
+function loadDB(){try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));return saved?{...structuredClone(emptyDB),...saved,settings:{...emptyDB.settings,...(saved.settings||{})}}:structuredClone(emptyDB)}catch(e){return structuredClone(emptyDB)}}
 function saveDB(){localStorage.setItem(STORAGE_KEY,JSON.stringify(db))}
 function id(prefix){return prefix+'-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,5).toUpperCase()}
-function makeTrackingRef(){return 'MAI-'+Date.now().toString(36).toUpperCase().slice(-5)+'-'+Math.random().toString(36).slice(2,6).toUpperCase()}
 function money(v){return new Intl.NumberFormat('en-TZ',{style:'currency',currency:'TZS',maximumFractionDigits:0}).format(Number(v)||0)}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function toast(s){const t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800)}
+function toast(s){const t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
 function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open')}
 function renderNav(){document.getElementById('nav').innerHTML=MODULES.map(([key,ico,name])=>`<button class="${current===key?'active':''}" onclick="navigate('${key}')"><span class="ico">${ico}</span>${name}</button>`).join('')}
 function navigate(key){current=key;renderNav();document.getElementById('topTitle').textContent=MODULES.find(x=>x[0]===key)?.[2]||'Command Centre';document.getElementById('sidebar').classList.remove('open');renderPage()}
 function pageHead(title,desc,button=''){return `<div class="page-head"><div><h2>${title}</h2><p>${desc}</p></div>${button}</div>`}
 function stat(label,value,note){return `<div class="card"><div class="stat-label">${label}</div><div class="stat-value">${value}</div><div class="stat-note">${note||'Operational overview'}</div></div>`}
-function statusPill(s){let c=['Delivered','Paid','Active','Completed','Received','Available'].includes(s)?'green':['Pending','Processing','In Production','Dispatched','On Route','Partially Paid','Assigned'].includes(s)?'orange':['Cancelled','Overdue','Inactive','Failed','Suspended'].includes(s)?'red':'blue';return `<span class="pill ${c}">${esc(s||'Unspecified')}</span>`}
-function renderPage(){
- const el=document.getElementById('content');
- const views={dashboard:dashboardView,products:productsView,customers:customersView,orders:ordersView,wholesale:wholesaleView,marketing:marketingView,production:productionView,inventory:inventoryView,distribution:distributionView,finance:financeView,reports:reportsView,settings:settingsView};
- el.innerHTML=(views[current]||dashboardView)();
- if(current==='distribution')initMap();
-}
-function simpleTable(rows,cols){
- if(!rows?.length)return `<div class="empty">No records have been added.</div>`;
- return `<div class="table-wrap"><table><thead><tr>${cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${c[2]?c[2](r[c[0]],r):esc(r[c[0]]??'—')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-}
-function dashboardView(){
- const revenue=db.orders.reduce((a,o)=>a+Number(o.total||0),0),pending=db.deliveries.filter(d=>!['Delivered','Cancelled'].includes(d.status)).length;
- return pageHead('Executive Command Centre','A consolidated view of sales, production, stock and distribution.')+
- `<div class="grid stats">${stat('Registered customers',db.customers.length,'Customer Registry')}${stat('Sales orders',db.orders.length,'All recorded orders')}${stat('Recorded order value',money(revenue),'Based on saved order totals')}${stat('Open deliveries',pending,'Awaiting completion')}</div>
- <div class="grid two"><div class="card"><div class="card-head"><h3>Recent Sales Orders</h3><button class="btn" onclick="navigate('orders')">View orders</button></div>${simpleTable(db.orders.slice(-6).reverse(),[['id','Order'],['customerName','Customer'],['date','Date'],['total','Value',v=>money(v)],['status','Status',v=>statusPill(v)]])}</div>
- <div class="card"><div class="card-head"><h3>Distribution Snapshot</h3><button class="btn" onclick="navigate('distribution')">Open dispatch</button></div><div class="metric-row"><span>Deliveries recorded</span><strong>${db.deliveries.length}</strong></div><div class="metric-row"><span>In transit / dispatched</span><strong>${pending}</strong></div><div class="metric-row"><span>Drivers registered</span><strong>${db.drivers.length}</strong></div><div class="metric-row"><span>Vehicles registered</span><strong>${db.vehicles.length}</strong></div><div class="notice" style="margin-top:14px">Map routing is available when a Google Maps API key is configured. Shared live tracking requires a secure backend and authenticated driver access.</div></div></div>
- <div class="card" style="margin-top:16px"><h3>Operational Divisions</h3><div class="grid three"><div><strong>Production</strong><p class="muted small">Production batches and processing status.</p></div><div><strong>Commerce</strong><p class="muted small">Retail orders, wholesale accounts and customer records.</p></div><div><strong>Distribution</strong><p class="muted small">Dispatch, drivers, vehicles and delivery outcomes.</p></div></div></div>`;
-}
-const schemas={
- products:{title:'Product',prefix:'PRD',fields:[['name','Product name','text',true],['category','Category','text'],['unit','Default unit of measure','unit'],['price','Selling price (TSh)','number'],['stock','Available stock','number'],['status','Status','select',['Active','Under Review','Inactive']]},
- customers:{title:'Customer',prefix:'CUS',fields:[['name','Customer / business name','text',true],['phone','Telephone','tel'],['email','Email','email'],['type','Customer type','select',['Retail','Wholesale','Corporate','Institutional']],['region','Region / area','text'],['address','Physical address / landmark','textarea'],['notes','Notes','textarea']]},
- orders:{title:'Sales order',prefix:'ORD',fields:[['customerId','Registered customer','customer',true],['date','Order date','date',true],['channel','Sales channel','select',['Retail','Wholesale','Telephone','Social media','Walk-in']],['items','Order items / quantities','textarea',true],['total','Order total (TSh)','number',true],['paymentStatus','Payment status','select',['Unpaid','Partially Paid','Paid']],['status','Order status','select',['Pending','Processing','Completed','Cancelled']],['notes','Notes','textarea']]},
- wholesale:{title:'Wholesale account',prefix:'WHO',fields:[['customerId','Registered customer','customer',true],['accountCode','Account reference','text'],['rateNotes','Negotiated pricing / rate terms','textarea',true],['creditLimit','Credit limit (TSh)','number'],['status','Account status','select',['Pending','Active','Suspended']],['notes','Notes','textarea']]},
- marketing:{title:'Marketing activity',prefix:'MKT',fields:[['campaign','Campaign / activity','text',true],['channel','Channel','select',['Instagram','Telephone','In-person','Referral','Other']],['startDate','Start date','date'],['endDate','End date','date'],['budget','Budget (TSh)','number'],['status','Status','select',['Planned','Active','Completed','Paused']],['notes','Notes','textarea']]},
- production:{title:'Production batch',prefix:'PRO',fields:[['batch','Batch reference','text',true],['productId','Product from central catalogue','product',true],['unit','Unit of measure','unit',true],['pieces','Pieces / quantity','number',true],['startDate','Production date','date'],['branch','Production branch','branch'],['status','Status','select',['Planned','In Production','Completed','On Hold']],['notes','Notes','textarea']]},
- inventory:{title:'Inventory movement',prefix:'INV',fields:[['productId','Product','product',true],['movement','Movement type','select',['Stock In','Stock Out','Adjustment']],['quantity','Quantity','number',true],['date','Date','date'],['branch','Branch','branch'],['reference','Reference / source','text'],['notes','Notes','textarea']]},
- deliveries:{title:'Delivery / dispatch',prefix:'DEL',fields:[['orderId','Related sales order','order'],['destination','Delivery destination / address','textarea',true],['area','Area / locality','text'],['lat','Destination latitude','number'],['lng','Destination longitude','number'],['pieces','Pieces / quantity to deliver','number',true],['unit','Unit of measure','unit',true],['rider','Assigned driver','driver'],['vehicle','Assigned vehicle','vehicle'],['date','Dispatch date','date',true],['fee','Delivery fee (TSh)','number'],['status','Delivery status','select',['Pending','Dispatched','On Route','Delivered','Failed','Cancelled']],['proof','Proof of delivery reference / notes','textarea'],['notes','Dispatch notes','textarea']]},
- drivers:{title:'Driver',prefix:'DRV',fields:[['name','Driver name','text',true],['phone','Telephone','tel',true],['licence','Driving licence reference','text'],['status','Status','select',['Available','Assigned','Inactive']],['notes','Notes','textarea']]},
- vehicles:{title:'Vehicle',prefix:'VEH',fields:[['registration','Registration number','text',true],['type','Vehicle type','text'],['capacity','Capacity / load notes','text'],['status','Status','select',['Available','Assigned','Maintenance','Inactive']],['notes','Notes','textarea']]},
- transactions:{title:'Financial transaction',prefix:'FIN',fields:[['date','Transaction date','date',true],['type','Transaction type','select',['Income','Expense']],['category','Category','text',true],['description','Description','text'],['amount','Amount (TSh)','number',true],['reference','Reference','text'],['status','Status','select',['Recorded','Pending','Reconciled']]}
-};
+function statusPill(s){let c=['Delivered','Paid','Active','Completed','Received'].includes(s)?'green':['Pending','Processing','In Production','Dispatched','On Route','Partially Paid'].includes(s)?'orange':['Cancelled','Overdue','Inactive'].includes(s)?'red':'blue';return `<span class="pill ${c}">${esc(s||'Unspecified')}</span>`}
+function renderPage(){const el=document.getElementById('content');const views={dashboard:dashboardView,products:productsView,customers:customersView,orders:ordersView,wholesale:wholesaleView,marketing:marketingView,production:productionView,inventory:inventoryView,distribution:distributionView,finance:financeView,reports:reportsView,settings:settingsView};el.innerHTML=(views[current]||dashboardView)();if(current==='distribution')initMap();}
+function dashboardView(){const revenue=db.orders.reduce((a,o)=>a+Number(o.total||0),0),pending=db.deliveries.filter(d=>!['Delivered','Cancelled'].includes(d.status)).length;return pageHead('Executive Command Centre','A consolidated view of sales, production, stock and distribution.')+`<div class="grid stats">${stat('Registered customers',db.customers.length,'Customer Registry')}${stat('Sales orders',db.orders.length,'All recorded orders')}${stat('Recorded order value',money(revenue),'Based on saved order totals')}${stat('Open deliveries',pending,'Awaiting completion')}</div><div class="grid two"><div class="card"><div class="card-head"><h3>Recent Sales Orders</h3><button class="btn" onclick="navigate('orders')">View orders</button></div>${simpleTable(db.orders.slice(-6).reverse(),[['id','Order'],['customerName','Customer'],['date','Date'],['total', 'Value',v=>money(v)],['status','Status',v=>statusPill(v)]])}</div><div class="card"><div class="card-head"><h3>Distribution Snapshot</h3><button class="btn" onclick="navigate('distribution')">Open dispatch</button></div><div class="metric-row"><span>Deliveries recorded</span><strong>${db.deliveries.length}</strong></div><div class="metric-row"><span>In transit / dispatched</span><strong>${pending}</strong></div><div class="metric-row"><span>Drivers registered</span><strong>${db.drivers.length}</strong></div><div class="metric-row"><span>Vehicles registered</span><strong>${db.vehicles.length}</strong></div><div class="notice" style="margin-top:14px">Map-based dispatch is available when a Google Maps API key is configured. Live multi-device driver tracking requires a backend and driver application.</div></div></div><div class="card" style="margin-top:16px"><h3>Operational Divisions</h3><div class="grid three"><div><strong>Production</strong><p class="muted small">Production batches and processing status.</p></div><div><strong>Commerce</strong><p class="muted small">Retail orders, wholesale accounts and customer records.</p></div><div><strong>Distribution</strong><p class="muted small">Dispatch, drivers, vehicles and delivery outcomes.</p></div></div></div>`}
+function simpleTable(rows,cols){if(!rows?.length)return `<div class="empty">No records have been added.</div>`;return `<div class="table-wrap"><table><thead><tr>${cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${c[2]?c[2](r[c[0]],r):esc(r[c[0]]??'—')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+const schemas={products:{title:'Product',prefix:'PRD',fields:[['name','Product name','text',true],['category','Category','text'],['unit','Unit of measure','text'],['price','Selling price (TSh)','number'],['stock','Available stock','number'],['status','Status','select',['Active','Under Review','Inactive']]]},customers:{title:'Customer',prefix:'CUS',fields:[['name','Customer / business name','text',true],['phone','Telephone','tel'],['email','Email','email'],['type','Customer type','select',['Retail','Wholesale','Corporate','Institutional']],['region','Region / area','text'],['address','Physical address / landmark','textarea'],['notes','Notes','textarea']]},orders:{title:'Sales order',prefix:'ORD',fields:[['customerId','Registered customer','customer',true],['date','Order date','date',true],['channel','Sales channel','select',['Retail','Wholesale','Telephone','Social media','Walk-in']],['items','Order items / quantities','textarea',true],['total','Order total (TSh)','number',true],['paymentStatus','Payment status','select',['Unpaid','Partially Paid','Paid']],['status','Order status','select',['Pending','Processing','Completed','Cancelled']],['notes','Notes','textarea']]},wholesale:{title:'Wholesale account',prefix:'WHO',fields:[['customerId','Registered customer','customer',true],['accountCode','Account reference','text'],['rateNotes','Negotiated pricing / rate terms','textarea',true],['creditLimit','Credit limit (TSh)','number'],['status','Account status','select',['Pending','Active','Suspended']],['notes','Notes','textarea']]},marketing:{title:'Marketing activity',prefix:'MKT',fields:[['campaign','Campaign / activity','text',true],['channel','Channel','select',['Instagram','Telephone','In-person','Referral','Other']],['startDate','Start date','date'],['endDate','End date','date'],['budget','Budget (TSh)','number'],['status','Status','select',['Planned','Active','Completed','Paused']],['notes','Notes','textarea']]},production:{title:'Production batch',prefix:'PRO',fields:[['batch','Batch reference','text',true],['productId','Product','product',true],['quantity','Planned quantity','number',true],['startDate','Production date','date'],['branch','Production branch','branch'],['status','Status','select',['Planned','In Production','Completed','On Hold']],['notes','Notes','textarea']]},inventory:{title:'Inventory movement',prefix:'INV',fields:[['productId','Product','product',true],['movement','Movement type','select',['Stock In','Stock Out','Adjustment']],['quantity','Quantity','number',true],['date','Date','date'],['branch','Branch','branch'],['reference','Reference / source','text'],['notes','Notes','textarea']]},deliveries:{title:'Delivery / dispatch',prefix:'DEL',fields:[['orderId','Related sales order','order'],['destination','Delivery destination / address','textarea',true],['area','Area / locality','text'],['lat','Destination latitude','number'],['lng','Destination longitude','number'],['rider','Assigned driver','driver'],['vehicle','Assigned vehicle','vehicle'],['date','Dispatch date','date',true],['fee','Delivery fee (TSh)','number'],['status','Delivery status','select',['Pending','Dispatched','On Route','Delivered','Failed','Cancelled']],['proof','Proof of delivery reference / notes','textarea'],['notes','Dispatch notes','textarea']]},drivers:{title:'Driver',prefix:'DRV',fields:[['name','Driver name','text',true],['phone','Telephone','tel',true],['licence','Driving licence reference','text'],['status','Status','select',['Available','Assigned','Inactive']],['notes','Notes','textarea']]},vehicles:{title:'Vehicle',prefix:'VEH',fields:[['registration','Registration number','text',true],['type','Vehicle type','text'],['capacity','Capacity / load notes','text'],['status','Status','select',['Available','Assigned','Maintenance','Inactive']],['notes','Notes','textarea']]},transactions:{title:'Financial transaction',prefix:'FIN',fields:[['date','Transaction date','date',true],['type','Transaction type','select',['Income','Expense']],['category','Category','text',true],['description','Description','text'],['amount','Amount (TSh)','number',true],['reference','Reference','text'],['status','Status','select',['Recorded','Pending','Reconciled']]]}};
 function addButton(mod,label){return `<button class="btn primary" onclick="openForm('${mod}')">＋ ${label||'Add record'}</button>`}
-function moduleTable(mod,cols){
- const rows=db[mod]||[];
- return `<div class="card"><div class="toolbar"><input class="search" placeholder="Search records…" oninput="filterTable(this)"><span class="muted small">${rows.length} record(s)</span></div><div class="table-wrap"><table><thead><tr>${cols.map(c=>`<th>${c[1]}</th>`).join('')}<th>Actions</th></tr></thead><tbody>${rows.length?rows.map(r=>`<tr data-search="${esc(Object.values(r).join(' ').toLowerCase())}">${cols.map(c=>`<td>${c[2]?c[2](r[c[0]],r):esc(r[c[0]]??'—')}</td>`).join('')}<td><button class="btn" onclick="editRecord('${mod}','${r.id}')">Edit</button> <button class="btn danger" onclick="deleteRecord('${mod}','${r.id}')">Delete</button></td></tr>`).join(''):`<tr><td colspan="${cols.length+1}" class="empty">No records have been added.</td></tr>`}</tbody></table></div></div>`;
-}
+function moduleTable(mod,cols){const rows=db[mod]||[];return `<div class="card"><div class="toolbar"><input class="search" placeholder="Search records…" oninput="filterTable(this)"><span class="muted small">${rows.length} record(s)</span></div><div class="table-wrap"><table><thead><tr>${cols.map(c=>`<th>${c[1]}</th>`).join('')}<th>Actions</th></tr></thead><tbody>${rows.length?rows.map((r,i)=>`<tr data-search="${esc(Object.values(r).join(' ').toLowerCase())}">${cols.map(c=>`<td>${c[2]?c[2](r[c[0]],r):esc(r[c[0]]??'—')}</td>`).join('')}<td><button class="btn" onclick="editRecord('${mod}','${r.id}')">Edit</button> <button class="btn danger" onclick="deleteRecord('${mod}','${r.id}')">Delete</button></td></tr>`).join(''):`<tr><td colspan="${cols.length+1}" class="empty">No records have been added.</td></tr>`}</tbody></table></div></div>`}
 function filterTable(input){const q=input.value.toLowerCase();input.closest('.card').querySelectorAll('tbody tr[data-search]').forEach(r=>r.style.display=r.dataset.search.includes(q)?'':'none')}
 function productsView(){return pageHead('Product Catalogue','Central product records, selling prices and stock references.',addButton('products','Add product'))+moduleTable('products',[['id','Product ID'],['name','Product'],['category','Category'],['unit','Unit'],['price','Price',v=>money(v)],['stock','Stock'],['status','Status',v=>statusPill(v)]])}
 function customersView(){return pageHead('Customer Registry','The single customer record source for retail, corporate and wholesale relationships.',addButton('customers','Register customer'))+moduleTable('customers',[['id','Customer ID'],['name','Customer / business'],['phone','Telephone'],['type','Classification'],['region','Area'],['address','Address'],['email','Email']])}
 function ordersView(){return pageHead('Sales & Orders','Record customer orders and follow order processing and payment status.',addButton('orders','Create order'))+moduleTable('orders',[['id','Order ID'],['customerName','Customer'],['date','Date'],['channel','Channel'],['total','Total',v=>money(v)],['paymentStatus','Payment'],['status','Order status',v=>statusPill(v)]])}
-function wholesaleView(){
- return pageHead('Wholesale Desk','Wholesale accounts are linked to existing Customer Registry records. No duplicate customer registration is created.',addButton('wholesale','Create wholesale account'))+
- `<div class="grid stats">${stat('Wholesale accounts',db.wholesale.length,'Linked customer accounts')}${stat('Wholesale orders',db.orders.filter(o=>o.channel==='Wholesale').length,'Orders tagged wholesale')}${stat('Open fulfilments',db.deliveries.filter(d=>d.status!=='Delivered').length,'All delivery channels')}${stat('Wholesale receipts',money(db.transactions.filter(t=>t.type==='Income'&&t.category==='Wholesale').reduce((a,t)=>a+Number(t.amount||0),0)),'Transactions categorised Wholesale')}</div>
- <div class="card" style="margin-bottom:15px"><h3>Wholesale Desk Work Areas</h3><div class="grid three"><div><strong>1. Accounts</strong><p class="small muted">Customer-linked account classification and status.</p></div><div><strong>2. Negotiated pricing</strong><p class="small muted">Record agreed rate terms in each account profile.</p></div><div><strong>3. Wholesale orders</strong><p class="small muted">Create sales orders with Wholesale channel.</p></div><div><strong>4. Fulfilment & dispatch</strong><p class="small muted">Use Distribution & Fleet for dispatch and delivery records.</p></div><div><strong>5. Payments & statements</strong><p class="small muted">Record receipts in Finance & Accounts and reference the customer.</p></div><div><strong>6. Performance reports</strong><p class="small muted">Review order values and account activity in Reports & Analytics.</p></div></div></div>`+
- moduleTable('wholesale',[['id','Account ID'],['customerName','Registered customer'],['accountCode','Account ref.'],['rateNotes','Negotiated terms'],['creditLimit','Credit limit',v=>money(v)],['status','Status',v=>statusPill(v)]]);
-}
+function wholesaleView(){return pageHead('Wholesale Desk','Wholesale accounts are linked to existing Customer Registry records. No duplicate customer registration is created.',addButton('wholesale','Create wholesale account'))+`<div class="grid stats">${stat('Wholesale accounts',db.wholesale.length,'Linked customer accounts')}${stat('Wholesale orders',db.orders.filter(o=>o.channel==='Wholesale').length,'Orders tagged wholesale')}${stat('Open fulfilments',db.deliveries.filter(d=>d.status!=='Delivered').length,'All delivery channels')}${stat('Wholesale receipts',money(db.transactions.filter(t=>t.type==='Income'&&t.category==='Wholesale').reduce((a,t)=>a+Number(t.amount||0),0)),'Transactions categorised Wholesale')}</div><div class="card" style="margin-bottom:15px"><h3>Wholesale Desk Work Areas</h3><div class="grid three"><div><strong>1. Accounts</strong><p class="small muted">Customer-linked account classification and status.</p></div><div><strong>2. Negotiated pricing</strong><p class="small muted">Record agreed rate terms in each account profile.</p></div><div><strong>3. Wholesale orders</strong><p class="small muted">Create sales orders with Wholesale channel.</p></div><div><strong>4. Fulfilment & dispatch</strong><p class="small muted">Use Distribution & Fleet for dispatch and delivery records.</p></div><div><strong>5. Payments & statements</strong><p class="small muted">Record receipts in Finance & Accounts and filter by customer/reference.</p></div><div><strong>6. Performance reports</strong><p class="small muted">Review order values and account activity in Reports & Analytics.</p></div></div></div>`+moduleTable('wholesale',[['id','Account ID'],['customerName','Registered customer'],['accountCode','Account ref.'],['rateNotes','Negotiated terms'],['creditLimit','Credit limit',v=>money(v)],['status','Status',v=>statusPill(v)]])}
 function marketingView(){return pageHead('Marketing Centre','Plan and record marketing campaigns and customer engagement.',addButton('marketing','Add activity'))+`<div class="notice">Official contact channels: ${esc(db.settings.phone)} · Instagram ${esc(db.settings.instagram)}. Telephone contact is shown as supplied; WhatsApp availability has not been assumed.</div>`+moduleTable('marketing',[['id','Activity ID'],['campaign','Campaign'],['channel','Channel'],['startDate','Start'],['endDate','End'],['budget','Budget',v=>money(v)],['status','Status',v=>statusPill(v)]])}
-function productionView(){return pageHead('Production Control','Track production batches against products in the central Product Catalogue. Unit and Pieces are recorded independently.',addButton('production','Create batch'))+moduleTable('production',[['batch','Batch'],['productName','Product'],['unit','Unit'],['pieces','Pieces / quantity'],['startDate','Date'],['branch','Branch'],['status','Status',v=>statusPill(v)]])}
-function inventoryView(){return pageHead('Inventory','Record stock movements. Stock balances are updated from saved movements.',addButton('inventory','Record movement'))+`<div class="grid stats">${stat('Product records',db.products.length,'Central catalogue')}${stat('Stock-in movements',db.inventory.filter(x=>x.movement==='Stock In').length,'Recorded movements')}${stat('Stock-out movements',db.inventory.filter(x=>x.movement==='Stock Out').length,'Recorded movements')}${stat('Products with stock',db.products.filter(p=>Number(p.stock)>0).length,'Positive catalogue stock')}</div>`+moduleTable('inventory',[['id','Movement ID'],['productName','Product'],['movement','Movement'],['quantity','Quantity'],['date','Date'],['branch','Branch'],['reference','Reference']])}
-function deliveryList(){
- if(!db.deliveries.length)return '<div class="empty">No dispatches recorded.</div>';
- return db.deliveries.map(d=>`<div class="route-item"><label style="display:flex;gap:8px;align-items:flex-start"><input type="radio" name="selectedDelivery" value="${esc(d.id)}" ${selectedDeliveryId===d.id?'checked':''} onchange="focusDelivery('${esc(d.id)}')"><span><strong>${esc(d.destination)}</strong><small>${esc(d.trackingRef||'No tracking ref')} · ${esc(d.area||'Area not specified')} · ${esc(d.status)}</small></span></label></div>`).join('');
-}
-function distributionView(){
- return pageHead('Distribution & Fleet','Manage dispatch, drivers, vehicles, delivery tracking references, GPS capture and delivery outcomes.',`<div class="actions">${addButton('drivers','Add driver')}${addButton('vehicles','Add vehicle')}${addButton('deliveries','Create dispatch')}</div>`)+
- `<div class="notice">Google Maps provides destination mapping and route estimation. GPS capture records the location of the device authorising the request. This standalone version stores tracking information locally; it does not transmit driver positions to other devices.</div>
- <div class="grid stats">${stat('Delivery records',db.deliveries.length,'Dispatch register')}${stat('Pending / active',db.deliveries.filter(d=>['Pending','Dispatched','On Route'].includes(d.status)).length,'Not yet delivered')}${stat('Drivers',db.drivers.length,'Driver register')}${stat('Vehicles',db.vehicles.length,'Fleet register')}</div>
- <div class="card" style="margin-bottom:16px"><div class="card-head"><h3>Delivery Operations Map</h3><div class="actions"><button class="btn" onclick="fitDeliveryMap()">Show all pins</button><button class="btn" onclick="calculateSelectedRoute()">Route selected delivery</button><button class="btn gold" onclick="captureDriverGPS()">Capture current GPS</button></div></div>
- <div class="map-layout"><div class="map-box" id="map"><div class="map-placeholder"><strong>Google Maps is not configured</strong>Enter a restricted Google Maps Platform API key in Business Settings. Enable Maps JavaScript API, Geocoding API and Directions API as required. Restrict the key to your website domain.</div></div><div><h3>Delivery destinations</h3><div id="deliveryList">${deliveryList()}</div><p class="small muted">Select a delivery to focus the map, record GPS or calculate its route.</p></div></div></div>
- <div class="card" style="margin-bottom:16px"><h3>Customer Delivery Tracking Lookup</h3><p class="small muted">Searches dispatch records stored in this browser only. It is not a public, cross-device tracking portal.</p><div class="actions"><input id="trackingSearch" class="search" placeholder="Enter MAI tracking reference"><button class="btn primary" onclick="lookupTracking()">Find delivery</button></div><div id="trackingResult"></div></div>
- <div class="card" style="margin-bottom:16px"><div class="card-head"><h3>Driver Register</h3>${addButton('drivers','Add driver')}</div>${simpleTable(db.drivers,[['name','Driver'],['phone','Telephone'],['licence','Licence ref.'],['status','Status',v=>statusPill(v)]])}</div>
- <div class="card" style="margin-bottom:16px"><div class="card-head"><h3>Vehicle Register</h3>${addButton('vehicles','Add vehicle')}</div>${simpleTable(db.vehicles,[['registration','Registration'],['type','Vehicle type'],['capacity','Capacity'],['status','Status',v=>statusPill(v)]])}</div>
- <div class="card" style="margin-bottom:16px"><div class="card-head"><h3>Dispatch Register</h3>${addButton('deliveries','Create dispatch')}</div>${moduleTable('deliveries',[['trackingRef','Tracking ref.'],['id','Dispatch ID'],['orderId','Order'],['destination','Destination'],['pieces','Pieces'],['unit','Unit'],['riderName','Driver'],['vehicleName','Vehicle'],['date','Date'],['status','Status',v=>statusPill(v)],['fee','Fee',v=>money(v)]])}</div>
- <div class="card"><h3>Delivery Event History</h3>${simpleTable(db.deliveryEvents.slice().reverse(),[['date','Date / time'],['trackingRef','Tracking ref.'],['event','Event'],['status','Status'],['location','Location / coordinates'],['notes','Notes']])}</div>`;
-}
-function addDeliveryEvent(d,event,notes='',location=''){
- if(!Array.isArray(db.deliveryEvents))db.deliveryEvents=[];
- db.deliveryEvents.push({id:id('EVT'),deliveryId:d.id,trackingRef:d.trackingRef||'',date:new Date().toISOString(),event,status:d.status||'',location,notes});
-}
-function lookupTracking(){
- const q=(document.getElementById('trackingSearch')?.value||'').trim().toUpperCase();
- const target=document.getElementById('trackingResult');
- if(!q){target.innerHTML='<div class="empty">Enter a tracking reference.</div>';return}
- const d=db.deliveries.find(x=>(x.trackingRef||'').toUpperCase()===q);
- if(!d){target.innerHTML='<div class="empty">No matching delivery was found in this browser.</div>';return}
- const events=db.deliveryEvents.filter(e=>e.deliveryId===d.id||e.trackingRef===d.trackingRef).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
- target.innerHTML=`<div class="tracking-result"><strong>${esc(d.trackingRef)}</strong><p>${esc(d.destination)} · ${esc(d.area||'')}</p><p>Delivery status: ${statusPill(d.status)}</p><p>Quantity: ${esc(d.pieces)} ${esc(d.unit)}</p><p>Dispatch date: ${esc(d.date||'—')}</p><p>Driver: ${esc(d.riderName||'Not assigned')}</p><h4>Tracking history</h4>${events.length?events.map(e=>`<div class="tracking-event"><strong>${esc(e.event)}</strong><small>${esc(new Date(e.date).toLocaleString())} · ${esc(e.status)} ${e.location?'· '+esc(e.location):''}</small><div class="small">${esc(e.notes)}</div></div>`).join(''):'<p class="small muted">No event history is available.</p>'}</div>`;
-}
-function financeView(){
- const income=db.transactions.filter(t=>t.type==='Income').reduce((a,t)=>a+Number(t.amount||0),0),expense=db.transactions.filter(t=>t.type==='Expense').reduce((a,t)=>a+Number(t.amount||0),0);
- return pageHead('Finance & Accounts','Record income and expenditure. Entries are operational records, not bank reconciliations.',addButton('transactions','Record transaction'))+`<div class="grid stats">${stat('Recorded income',money(income),'Saved income transactions')}${stat('Recorded expenses',money(expense),'Saved expense transactions')}${stat('Net recorded position',money(income-expense),'Income less expenses')}${stat('Transactions',db.transactions.length,'Finance register')}</div>`+moduleTable('transactions',[['date','Date'],['type','Type',v=>statusPill(v)],['category','Category'],['description','Description'],['amount','Amount',v=>money(v)],['reference','Reference'],['status','Status']]);
-}
-function reportsView(){
- const total=db.orders.reduce((a,o)=>a+Number(o.total||0),0),delivered=db.deliveries.filter(d=>d.status==='Delivered').length;
- return pageHead('Reports & Analytics','Operational summaries derived from records saved in this browser.',`<button class="btn" onclick="exportData()">Export data (JSON)</button>`)+
- `<div class="grid stats">${stat('Order value',money(total),'All saved orders')}${stat('Orders',db.orders.length,'Sales register')}${stat('Deliveries completed',delivered,'Delivery register')}${stat('Wholesale accounts',db.wholesale.length,'Account register')}</div>
- <div class="grid two"><div class="card"><h3>Sales by channel</h3>${Object.entries(db.orders.reduce((a,o)=>(a[o.channel||'Unspecified']=(a[o.channel||'Unspecified']||0)+Number(o.total||0),a),{})).map(([k,v])=>`<div class="metric-row"><span>${esc(k)}</span><strong>${money(v)}</strong></div>`).join('')||'<div class="empty">No sales data available.</div>'}</div>
- <div class="card"><h3>Delivery status</h3>${Object.entries(db.deliveries.reduce((a,d)=>(a[d.status||'Unspecified']=(a[d.status||'Unspecified']||0)+1,a),{})).map(([k,v])=>`<div class="metric-row"><span>${esc(k)}</span><strong>${v}</strong></div>`).join('')||'<div class="empty">No delivery data available.</div>'}</div></div>`;
-}
-function settingsView(){
- return pageHead('Business Settings','Configure business details and Google Maps integration.')+
- `<div class="card"><h3>Business profile</h3><form onsubmit="saveSettings(event)"><div class="field-grid">
- <div class="field"><label>Business name</label><input name="businessName" value="${esc(db.settings.businessName)}"></div>
- <div class="field"><label>Telephone</label><input name="phone" value="${esc(db.settings.phone)}"></div>
- <div class="field"><label>Instagram handle</label><input name="instagram" value="${esc(db.settings.instagram)}"></div>
- <div class="field"><label>Currency</label><input name="currency" value="${esc(db.settings.currency)}"></div>
- <div class="field full"><label>Google Maps Platform API key</label><input name="mapsKey" type="password" autocomplete="off" placeholder="Paste restricted API key" value="${esc(db.settings.mapsKey)}"><span class="small muted">The key is saved in this browser's local storage. Apply HTTP referrer restrictions and API restrictions in Google Cloud Console. Do not expose an unrestricted key.</span></div>
- </div><div class="actions" style="margin-top:16px"><button class="btn primary">Save settings</button><button type="button" class="btn" onclick="loadGoogleMaps(true)">Load / reload map</button></div></form></div>
- <div class="card" style="margin-top:16px"><h3>Data storage and deployment</h3><p class="muted">This standalone application stores records in browser local storage under <code>${STORAGE_KEY}</code>. Records are not automatically shared between devices, users or branches. Export a JSON backup regularly. A production deployment requires a secure backend, user authentication, role permissions, central database, server-side audit logging and an authenticated driver interface for live GPS tracking.</p><div class="actions"><button class="btn" onclick="exportData()">Export backup</button><button class="btn danger" onclick="resetData()">Reset local data</button></div></div>`;
-}
-function optionsFor(type){
- if(type==='customer')return db.customers.map(x=>[x.id,x.name]);
- if(type==='product')return db.products.map(x=>[x.id,x.name]);
- if(type==='order')return db.orders.map(x=>[x.id,x.id+' — '+(x.customerName||'')]);
- if(type==='driver')return db.drivers.map(x=>[x.id,x.name]);
- if(type==='vehicle')return db.vehicles.map(x=>[x.id,x.registration]);
- if(type==='branch')return (db.branches||[]).map(x=>[x,x]);
- return [];
-}
-function openForm(mod,record=null){
- formModule=mod;editing=record?.id||null;
- const schema=schemas[mod];if(!schema)return;
- document.getElementById('modalTitle').textContent=(editing?'Edit ':'Add ')+schema.title;
- const html=schema.fields.map(([key,label,type,required,choices])=>{
-  let value=record?.[key]??'';
-  if(['customer','product','order','driver','vehicle','branch'].includes(type)){
-   const opts=optionsFor(type);
-   return `<div class="field"><label>${label}${required?' *':''}</label><select name="${key}" ${required?'required':''}><option value="">Select…</option>${opts.map(([v,l])=>`<option value="${esc(v)}" ${String(value)===String(v)?'selected':''}>${esc(l)}</option>`).join('')}</select></div>`;
-  }
-  if(type==='unit'){
-   const units=['Piece','Carton','Pack','Tray','Box','Crate','Bag','Kilogram','Gram','Litre','Bottle','Bundle','Dozen'];
-   return `<div class="field"><label>${label}${required?' *':''}</label><select name="${key}" ${required?'required':''}><option value="">Select unit…</option>${units.map(v=>`<option value="${v}" ${value===v?'selected':''}>${v}</option>`).join('')}</select></div>`;
-  }
-  if(type==='select')return `<div class="field"><label>${label}${required?' *':''}</label><select name="${key}" ${required?'required':''}><option value="">Select…</option>${choices.map(v=>`<option value="${esc(v)}" ${value===v?'selected':''}>${esc(v)}</option>`).join('')}</select></div>`;
-  if(type==='textarea')return `<div class="field full"><label>${label}${required?' *':''}</label><textarea name="${key}" ${required?'required':''}>${esc(value)}</textarea></div>`;
-  return `<div class="field"><label>${label}${required?' *':''}</label><input name="${key}" type="${type}" value="${esc(value)}" ${required?'required':''} ${type==='number'?'min="0" step="any"':''}></div>`;
- }).join('');
- document.getElementById('modalFields').innerHTML=html;
- document.getElementById('modalBackdrop').classList.add('open');
-}
+function productionView(){return pageHead('Production Control','Track production batches, planned quantities, branch allocation and completion.',addButton('production','Create batch'))+moduleTable('production',[['batch','Batch'],['productName','Product'],['quantity','Quantity'],['startDate','Date'],['branch','Branch'],['status','Status',v=>statusPill(v)]])}
+function inventoryView(){return pageHead('Inventory','Record stock movements. Stock balances are updated from saved movements.',addButton('inventory','Record movement'))+`<div class="grid stats">${stat('Product records',db.products.length,'Catalogue')}${stat('Stock-in movements',db.inventory.filter(x=>x.movement==='Stock In').length,'Recorded movements')}${stat('Stock-out movements',db.inventory.filter(x=>x.movement==='Stock Out').length,'Recorded movements')}${stat('Products with stock',db.products.filter(p=>Number(p.stock)>0).length,'Positive catalogue stock')}</div>`+moduleTable('inventory',[['id','Movement ID'],['productName','Product'],['movement','Movement'],['quantity','Quantity'],['date','Date'],['branch','Branch'],['reference','Reference']])}
+function distributionView(){return pageHead('Distribution & Fleet','Manage dispatch records, drivers, vehicles, delivery destinations and map-based routing.',`<div class="actions">${addButton('drivers','Add driver')}${addButton('vehicles','Add vehicle')}${addButton('deliveries','Create dispatch')}</div>`)+`<div class="notice">Google Maps supports destination mapping, address lookup and route estimation. This browser-based version stores records locally on this device. It does not provide live driver GPS tracking or synchronised multi-device updates.</div><div class="grid stats">${stat('Delivery records',db.deliveries.length,'Dispatch register')}${stat('Pending / active',db.deliveries.filter(d=>['Pending','Dispatched','On Route'].includes(d.status)).length,'Not yet delivered')}${stat('Drivers',db.drivers.length,'Driver register')}${stat('Vehicles',db.vehicles.length,'Fleet register')}</div><div class="card" style="margin-bottom:16px"><div class="card-head"><h3>Delivery Operations Map</h3><div class="actions"><button class="btn" onclick="fitDeliveryMap()">Show all pins</button><button class="btn" onclick="calculateSelectedRoute()">Route selected delivery</button></div></div><div class="map-layout"><div class="map-box" id="map"><div class="map-placeholder"><strong>Google Maps is not configured</strong>Enter a Google Maps Platform API key in Business Settings. Enable Maps JavaScript API, Places API (if used), Geocoding API and Directions API as required. Restrict the key to your website domain.</div></div><div><h3>Delivery destinations</h3><div id="deliveryList">${deliveryList()}</div><p class="small muted">Select a delivery below to focus the map and route.</p></div></div></div><div class="card" style="margin-bottom:16px"><div class="card-head"><h3>Driver Register</h3>${addButton('drivers','Add driver')}</div>${simpleTable(db.drivers,[['name','Driver'],['phone','Telephone'],['licence','Licence ref.'],['status','Status',v=>statusPill(v)]])}</div><div class="card" style="margin-bottom:16px"><div class="card-head"><h3>Vehicle Register</h3>${addButton('vehicles','Add vehicle')}</div>${simpleTable(db.vehicles,[['registration','Registration'],['type','Vehicle type'],['capacity','Capacity'],['status','Status',v=>statusPill(v)]])}</div><div class="card"><div class="card-head"><h3>Dispatch Register</h3>${addButton('deliveries','Create dispatch')}</div>${moduleTable('deliveries',[['id','Dispatch ID'],['orderId','Order'],['destination','Destination'],['area','Area'],['riderName','Driver'],['vehicleName','Vehicle'],['date','Date'],['status','Status',v=>statusPill(v)],['fee','Fee',v=>money(v)]])}</div>`}
+function deliveryList(){if(!db.deliveries.length)return '<div class="empty">No dispatches recorded.</div>';return db.deliveries.map(d=>`<div class="route-item"><label style="display:flex;gap:8px;align-items:flex-start"><input type="radio" name="selectedDelivery" value="${esc(d.id)}" onchange="focusDelivery('${esc(d.id)}')"><span><strong>${esc(d.destination)}</strong><small>${esc(d.area||'Area not specified')} · ${esc(d.status)}</small></span></label></div>`).join('')}
+function financeView(){const income=db.transactions.filter(t=>t.type==='Income').reduce((a,t)=>a+Number(t.amount||0),0),expense=db.transactions.filter(t=>t.type==='Expense').reduce((a,t)=>a+Number(t.amount||0),0);return pageHead('Finance & Accounts','Record income and expenditure. Entries are operational records, not bank reconciliations.',addButton('transactions','Record transaction'))+`<div class="grid stats">${stat('Recorded income',money(income),'Saved income transactions')}${stat('Recorded expenses',money(expense),'Saved expense transactions')}${stat('Net recorded position',money(income-expense),'Income less expenses')}${stat('Transactions',db.transactions.length,'Finance register')}</div>`+moduleTable('transactions',[['date','Date'],['type','Type',v=>statusPill(v)],['category','Category'],['description','Description'],['amount','Amount',v=>money(v)],['reference','Reference'],['status','Status']])}
+function reportsView(){const total=db.orders.reduce((a,o)=>a+Number(o.total||0),0),delivered=db.deliveries.filter(d=>d.status==='Delivered').length;return pageHead('Reports & Analytics','Operational summaries derived from records saved in this browser.',`<button class="btn" onclick="exportData()">Export data (JSON)</button>`)+`<div class="grid stats">${stat('Order value',money(total),'All saved orders')}${stat('Orders',db.orders.length,'Sales register')}${stat('Deliveries completed',delivered,'Delivery register')}${stat('Wholesale accounts',db.wholesale.length,'Account register')}</div><div class="grid two"><div class="card"><h3>Sales by channel</h3>${Object.entries(db.orders.reduce((a,o)=>(a[o.channel||'Unspecified']=(a[o.channel||'Unspecified']||0)+Number(o.total||0),a),{})).map(([k,v])=>`<div class="metric-row"><span>${esc(k)}</span><strong>${money(v)}</strong></div>`).join('')||'<div class="empty">No sales data available.</div>'}</div><div class="card"><h3>Delivery status</h3>${Object.entries(db.deliveries.reduce((a,d)=>(a[d.status||'Unspecified']=(a[d.status||'Unspecified']||0)+1,a),{})).map(([k,v])=>`<div class="metric-row"><span>${esc(k)}</span><strong>${v}</strong></div>`).join('')||'<div class="empty">No delivery data available.</div>'}</div></div>`}
+function settingsView(){return pageHead('Business Settings','Configure business details and Google Maps integration.')+`<div class="card"><h3>Business profile</h3><form onsubmit="saveSettings(event)"><div class="field-grid"><div class="field"><label>Business name</label><input name="businessName" value="${esc(db.settings.businessName)}"></div><div class="field"><label>Telephone</label><input name="phone" value="${esc(db.settings.phone)}"></div><div class="field"><label>Instagram handle</label><input name="instagram" value="${esc(db.settings.instagram)}"></div><div class="field"><label>Currency</label><input name="currency" value="${esc(db.settings.currency)}"></div><div class="field full"><label>Google Maps Platform API key</label><input name="mapsKey" type="password" autocomplete="off" placeholder="Paste restricted API key" value="${esc(db.settings.mapsKey)}"><span class="small muted">Key is saved in this browser's local storage. For production, do not expose unrestricted keys in client-side code. Apply HTTP referrer restrictions and API restrictions in Google Cloud Console.</span></div></div><div class="actions" style="margin-top:16px"><button class="btn primary">Save settings</button><button type="button" class="btn" onclick="loadGoogleMaps(true)">Load / reload map</button></div></form></div><div class="card" style="margin-top:16px"><h3>Data storage and deployment</h3><p class="muted">This standalone prototype stores records in browser local storage under <code>${STORAGE_KEY}</code>. Records are not automatically shared between devices, users or branches. Export a JSON backup regularly. A production deployment requires a secure backend, user authentication, role permissions, central database, server-side audit logging and an authenticated driver interface for live GPS tracking.</p><div class="actions"><button class="btn" onclick="exportData()">Export backup</button><button class="btn danger" onclick="resetData()">Reset local data</button></div></div>`}
+function optionsFor(type){if(type==='customer')return db.customers.map(x=>[x.id,x.name]);if(type==='product')return db.products.map(x=>[x.id,x.name]);if(type==='order')return db.orders.map(x=>[x.id,x.id+' — '+(x.customerName||'')]);if(type==='driver')return db.drivers.map(x=>[x.id,x.name]);if(type==='vehicle')return db.vehicles.map(x=>[x.id,x.registration]);if(type==='branch')return (db.branches||[]).map(x=>[x,x]);return []}
+function openForm(mod,record=null){formModule=mod;editing=record?.id||null;const schema=schemas[mod];if(!schema)return;document.getElementById('modalTitle').textContent=(editing?'Edit ':'Add ')+schema.title;const html=schema.fields.map(([key,label,type,required,choices])=>{let value=record?.[key]??'';if(type==='customer'||type==='product'||type==='order'||type==='driver'||type==='vehicle'||type==='branch'){const opts=optionsFor(type);return `<div class="field ${type==='textarea'?'full':''}"><label>${label}${required?' *':''}</label><select name="${key}" ${required?'required':''}><option value="">Select…</option>${opts.map(([v,l])=>`<option value="${esc(v)}" ${String(value)===String(v)?'selected':''}>${esc(l)}</option>`).join('')}</select></div>`}if(type==='select')return `<div class="field"><label>${label}${required?' *':''}</label><select name="${key}" ${required?'required':''}><option value="">Select…</option>${choices.map(v=>`<option ${value===v?'selected':''}>${v}</option>`).join('')}</select></div>`;if(type==='textarea')return `<div class="field full"><label>${label}${required?' *':''}</label><textarea name="${key}" ${required?'required':''}>${esc(value)}</textarea></div>`;return `<div class="field"><label>${label}${required?' *':''}</label><input name="${key}" type="${type}" value="${esc(value)}" ${required?'required':''} ${type==='number'?'min="0" step="any"':''}></div>`}).join('');document.getElementById('modalFields').innerHTML=html;document.getElementById('modalBackdrop').classList.add('open')}
 function closeModal(){document.getElementById('modalBackdrop').classList.remove('open')}
 function editRecord(mod,rid){const r=db[mod].find(x=>x.id===rid);if(r)openForm(mod,r)}
-function deleteRecord(mod,rid){
- if(!confirm('Delete this record? This action cannot be undone.'))return;
- db[mod]=db[mod].filter(x=>x.id!==rid);saveDB();renderPage();toast('Record deleted');
-}
-document.getElementById('recordForm').addEventListener('submit',e=>{
- e.preventDefault();
- const schema=schemas[formModule],data=Object.fromEntries(new FormData(e.target).entries());
- schema.fields.forEach(f=>{if(f[2]==='number')data[f[0]]=Number(data[f[0]]||0)});
- if(formModule==='customers'&&!data.name.trim())return;
- if(formModule==='orders'){
-  const c=db.customers.find(x=>x.id===data.customerId);data.customerName=c?.name||'Unknown customer';
- }
- if(formModule==='wholesale'){
-  const c=db.customers.find(x=>x.id===data.customerId);data.customerName=c?.name||'Unknown customer';
-  if(!c){toast('Select an existing registered customer');return}
- }
- if(formModule==='production'){
-  const p=db.products.find(x=>x.id===data.productId);data.productName=p?.name||'';
- }
- if(formModule==='inventory'){
-  const p=db.products.find(x=>x.id===data.productId);data.productName=p?.name||'';
-  if(p){const q=Number(data.quantity||0);p.stock=Math.max(0,Number(p.stock||0)+(data.movement==='Stock In'?q:data.movement==='Stock Out'?-q:0))}
- }
- if(formModule==='deliveries'){
-  const driver=db.drivers.find(x=>x.id===data.rider),vehicle=db.vehicles.find(x=>x.id===data.vehicle);
-  data.riderName=driver?.name||'';data.vehicleName=vehicle?.registration||'';
-  const old=editing?db.deliveries.find(x=>x.id===editing):null;
-  data.trackingRef=old?.trackingRef||makeTrackingRef();
-  if(old&&old.status!==data.status)addDeliveryEvent({...old,...data},'Delivery status changed',`Status changed from ${old.status||'Unspecified'} to ${data.status}.`);
- }
- let saved;
- if(editing){
-  const i=db[formModule].findIndex(x=>x.id===editing);
-  if(i>=0){db[formModule][i]={...db[formModule][i],...data};saved=db[formModule][i]}
- }else{
-  saved={id:id(schema.prefix),...data};db[formModule].push(saved);
-  if(formModule==='deliveries')addDeliveryEvent(saved,'Dispatch record created','Initial dispatch record saved.');
- }
- saveDB();closeModal();renderPage();toast(formModule==='deliveries'?'Dispatch record saved':'Record saved');
-});
-function saveSettings(e){
- e.preventDefault();const d=Object.fromEntries(new FormData(e.target).entries());
- db.settings={...db.settings,...d};saveDB();toast('Settings saved');
- if(current==='distribution')loadGoogleMaps(true);
-}
-function resetData(){
- if(!confirm('This permanently clears all MAI FOOD PROCESSING records stored in this browser. Export a backup first. Continue?'))return;
- localStorage.removeItem(STORAGE_KEY);db=structuredClone(emptyDB);saveDB();renderPage();toast('Local records reset');
-}
-function exportData(){
- const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download='mai-food-processing-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url);
-}
-function loadGoogleMaps(force=false){
- const key=db.settings.mapsKey||MAPS_API_KEY;
- if(!key||key==='YOUR_GOOGLE_MAPS_API_KEY'){toast('Add your Google Maps API key in Business Settings');return}
- if(window.google?.maps){initMap();return}
- if(window.__maiMapsLoading&&!force)return;
- window.__maiMapsLoading=true;
- const s=document.createElement('script');
- s.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(key)+'&callback=maiMapsReady&libraries=places';
- s.async=true;s.defer=true;
- s.onerror=()=>{window.__maiMapsLoading=false;toast('Google Maps could not load. Check API key, billing and API restrictions.')};
- document.head.appendChild(s);
-}
+function deleteRecord(mod,rid){if(!confirm('Delete this record? This action cannot be undone.'))return;db[mod]=db[mod].filter(x=>x.id!==rid);saveDB();renderPage();toast('Record deleted')}
+document.getElementById('recordForm').addEventListener('submit',e=>{e.preventDefault();const schema=schemas[formModule],data=Object.fromEntries(new FormData(e.target).entries());schema.fields.forEach(f=>{if(f[2]==='number')data[f[0]]=Number(data[f[0]]||0)});if(formModule==='customers'&&!data.name.trim())return;if(formModule==='orders'){const c=db.customers.find(x=>x.id===data.customerId);data.customerName=c?.name||'Unknown customer'}if(formModule==='wholesale'){const c=db.customers.find(x=>x.id===data.customerId);data.customerName=c?.name||'Unknown customer';if(!c){toast('Select an existing registered customer');return}}if(formModule==='production'){const p=db.products.find(x=>x.id===data.productId);data.productName=p?.name||''}if(formModule==='inventory'){const p=db.products.find(x=>x.id===data.productId);data.productName=p?.name||'';const product=db.products.find(x=>x.id===data.productId);if(product){const q=Number(data.quantity||0);product.stock=Math.max(0,Number(product.stock||0)+(data.movement==='Stock In'?q:data.movement==='Stock Out'?-q:0))}}if(formModule==='deliveries'){const d=db.drivers.find(x=>x.id===data.rider),v=db.vehicles.find(x=>x.id===data.vehicle);data.riderName=d?.name||'';data.vehicleName=v?.registration||''}if(editing){const i=db[formModule].findIndex(x=>x.id===editing);if(i>=0)db[formModule][i]={...db[formModule][i],...data}}else db[formModule].push({id:id(schema.prefix),...data});saveDB();closeModal();renderPage();toast('Record saved')});
+function saveSettings(e){e.preventDefault();const d=Object.fromEntries(new FormData(e.target).entries());db.settings={...db.settings,...d};saveDB();toast('Settings saved');if(current==='distribution')loadGoogleMaps(true)}
+function resetData(){if(!confirm('This permanently clears all MAI FOOD PROCESSING records stored in this browser. Export a backup first. Continue?'))return;localStorage.removeItem(STORAGE_KEY);db=structuredClone(emptyDB);saveDB();renderPage();toast('Local records reset')}
+function exportData(){const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mai-food-processing-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url)}
+function loadGoogleMaps(force=false){const key=db.settings.mapsKey||MAPS_API_KEY;if(!key||key==='YOUR_GOOGLE_MAPS_API_KEY'){toast('Add your Google Maps API key in Business Settings');return}if(window.google?.maps){initMap();return}if(window.__maiMapsLoading&&!force)return;window.__maiMapsLoading=true;const s=document.createElement('script');s.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(key)+'&callback=maiMapsReady&libraries=places';s.async=true;s.defer=true;s.onerror=()=>{window.__maiMapsLoading=false;toast('Google Maps could not load. Check API key, billing and API restrictions.')};document.head.appendChild(s)}
 window.maiMapsReady=function(){window.__maiMapsLoading=false;initMap()};
-function initMap(){
- const el=document.getElementById('map');if(!el)return;
- if(!window.google?.maps){
-  const key=db.settings.mapsKey||MAPS_API_KEY;
-  if(key&&key!=='YOUR_GOOGLE_MAPS_API_KEY')loadGoogleMaps();
-  return;
- }
- map=new google.maps.Map(el,{center:{lat:-6.7924,lng:39.2083},zoom:10,mapTypeControl:false,streetViewControl:false,fullscreenControl:true});
- geocoder=new google.maps.Geocoder();directionsService=new google.maps.DirectionsService();
- directionsRenderer=new google.maps.DirectionsRenderer({map,preserveViewport:false});
- markers=[];
- db.deliveries.forEach(d=>{
-  if(d.lat!==''&&d.lng!==''&&Number.isFinite(Number(d.lat))&&Number.isFinite(Number(d.lng))){
-   const m=new google.maps.Marker({map,position:{lat:Number(d.lat),lng:Number(d.lng)},title:d.destination});
-   m.addListener('click',()=>focusDelivery(d.id));markers.push(m);
-  }
- });
- if(markers.length){const b=new google.maps.LatLngBounds();markers.forEach(m=>b.extend(m.getPosition()));map.fitBounds(b)}
-}
-function fitDeliveryMap(){
- if(!map){loadGoogleMaps();return}
- if(markers.length){const b=new google.maps.LatLngBounds();markers.forEach(m=>b.extend(m.getPosition()));map.fitBounds(b)}
- else toast('No delivery coordinates available');
-}
-function focusDelivery(rid){
- selectedDeliveryId=rid;
- const d=db.deliveries.find(x=>x.id===rid);if(!d)return;
- if(map&&d.lat!==''&&d.lng!==''){
-  const p={lat:Number(d.lat),lng:Number(d.lng)};map.setCenter(p);map.setZoom(15);
- }else if(d.destination&&geocoder){
-  geocoder.geocode({address:d.destination+', Tanzania'},(res,status)=>{
-   if(status==='OK'&&res[0]){map.setCenter(res[0].geometry.location);map.setZoom(15)}
-   else toast('Could not locate this address. Add coordinates or refine the address.');
-  });
- }else if(!map)toast('Configure Google Maps and add destination coordinates');
-}
-function calculateSelectedRoute(){
- const selected=document.querySelector('input[name="selectedDelivery"]:checked');
- const d=selected?db.deliveries.find(x=>x.id===selected.value):db.deliveries.find(x=>x.id===selectedDeliveryId);
- if(!d){toast('Select a delivery first');return}
- if(!map||!directionsService){toast('Configure Google Maps first');return}
- const destination=(d.lat!==''&&d.lng!=='')?{lat:Number(d.lat),lng:Number(d.lng)}:d.destination+', Tanzania';
- directionsService.route({origin:'MAI FOOD PROCESSING, Dar es Salaam, Tanzania',destination,travelMode:google.maps.TravelMode.DRIVING},(result,status)=>{
-  if(status==='OK'){
-   directionsRenderer.setDirections(result);const leg=result.routes[0].legs[0];
-   toast('Estimated route: '+leg.distance.text+' · '+leg.duration.text);
-  }else toast('Route unavailable: '+status);
- });
-}
-function captureDriverGPS(){
- const d=db.deliveries.find(x=>x.id===selectedDeliveryId);
- if(!d){toast('Select a delivery before capturing GPS');return}
- if(!navigator.geolocation){toast('GPS location is not supported by this browser');return}
- toast('Requesting device location permission…');
- navigator.geolocation.getCurrentPosition(pos=>{
-  const lat=pos.coords.latitude,lng=pos.coords.longitude;
-  d.driverLat=lat;d.driverLng=lng;d.gpsCapturedAt=new Date().toISOString();
-  addDeliveryEvent(d,'Device GPS location captured','Location recorded by the browser on this device.',lat.toFixed(6)+', '+lng.toFixed(6));
-  saveDB();
-  if(map){map.setCenter({lat,lng});map.setZoom(15);new google.maps.Marker({map,position:{lat,lng},title:'Captured device GPS location'})}
-  renderPage();toast('GPS coordinates saved to this device');
- },err=>{
-  const messages={1:'Location permission was denied.',2:'The device location is unavailable.',3:'Location request timed out.'};
-  toast(messages[err.code]||'Unable to capture GPS location.');
- },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
-}
-function init(){
- document.getElementById('today').textContent=new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
- renderNav();renderPage();
-}
+function initMap(){const el=document.getElementById('map');if(!el)return;if(!window.google?.maps){const key=db.settings.mapsKey||MAPS_API_KEY;if(key&&key!=='YOUR_GOOGLE_MAPS_API_KEY')loadGoogleMaps();return}map=new google.maps.Map(el,{center:{lat:-6.7924,lng:39.2083},zoom:10,mapTypeControl:false,streetViewControl:false,fullscreenControl:true});geocoder=new google.maps.Geocoder();directionsService=new google.maps.DirectionsService();directionsRenderer=new google.maps.DirectionsRenderer({map,preserveViewport:false});markers=[];db.deliveries.forEach(d=>{if(Number.isFinite(Number(d.lat))&&Number.isFinite(Number(d.lng))&&d.lat!==''&&d.lng!==''){const m=new google.maps.Marker({map,position:{lat:Number(d.lat),lng:Number(d.lng)},title:d.destination});m.addListener('click',()=>focusDelivery(d.id));markers.push(m)}});if(markers.length){const b=new google.maps.LatLngBounds();markers.forEach(m=>b.extend(m.getPosition()));map.fitBounds(b)}}
+function fitDeliveryMap(){if(!map){loadGoogleMaps();return}if(markers.length){const b=new google.maps.LatLngBounds();markers.forEach(m=>b.extend(m.getPosition()));map.fitBounds(b)}else toast('No delivery coordinates available')}
+function focusDelivery(rid){const d=db.deliveries.find(x=>x.id===rid);if(!d)return;if(map&&d.lat!==''&&d.lng!==''){const p={lat:Number(d.lat),lng:Number(d.lng)};map.setCenter(p);map.setZoom(15)}else if(d.destination&&geocoder){geocoder.geocode({address:d.destination+', Tanzania'},(res,status)=>{if(status==='OK'&&res[0]){map.setCenter(res[0].geometry.location);map.setZoom(15)}else toast('Could not locate this address. Add coordinates or refine the address.')})}else if(!map)toast('Configure Google Maps and add destination coordinates')}
+function calculateSelectedRoute(){const selected=document.querySelector('input[name="selectedDelivery"]:checked'),d=selected&&db.deliveries.find(x=>x.id===selected.value);if(!d){toast('Select a delivery first');return}if(!map||!directionsService){toast('Configure Google Maps first');return}let destination=(d.lat!==''&&d.lng!=='')?{lat:Number(d.lat),lng:Number(d.lng)}:d.destination+', Tanzania';directionsService.route({origin:'MAI FOOD PROCESSING, Dar es Salaam, Tanzania',destination,travelMode:google.maps.TravelMode.DRIVING},(result,status)=>{if(status==='OK'){directionsRenderer.setDirections(result);const leg=result.routes[0].legs[0];toast('Estimated route: '+leg.distance.text+' · '+leg.duration.text)}else toast('Route unavailable: '+status)})}
+function init(){document.getElementById('today').textContent=new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});renderNav();renderPage()}
 init();
 </script>
 </body>
