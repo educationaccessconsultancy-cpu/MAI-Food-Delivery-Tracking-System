@@ -24,7 +24,32 @@ const BUSINESS_PHONE='+255 766 035 086';
 const MODULES=[['dashboard','⌂','Executive Command Centre'],['products','▦','Product Catalogue'],['customers','♙','Customer Registry'],['orders','▤','Sales & Orders'],['wholesale','▣','Wholesale Desk'],['marketing','◉','Marketing Centre'],['production','⚙','Production Control'],['inventory','▧','Inventory'],['distribution','➤','Distribution & Fleet'],['finance','₮','Finance & Accounts'],['reports','▥','Reports & Analytics'],['settings','⚑','Business Settings']];
 const emptyDB={products:[{id:'P001',name:'Economy Burger',category:'Burger',unit:'Piece',price:0,stock:0,status:'Active'},{id:'P002',name:'Classic Burger',category:'Burger',unit:'Piece',price:0,stock:0,status:'Active'},{id:'P003',name:'Double Burger',category:'Burger',unit:'Piece',price:0,stock:0,status:'Active'},{id:'P004',name:'Signature Burger',category:'Burger',unit:'Piece',price:0,stock:0,status:'Active'},{id:'P005',name:'Grand Burger',category:'Burger',unit:'Piece',price:0,stock:0,status:'Active'},{id:'P006',name:'Beef Patties',category:'Patty',unit:'Piece',price:0,stock:0,status:'Active'},{id:'P007',name:'Chicken Patties',category:'Patty',unit:'Piece',price:0,stock:0,status:'Active'},{id:'P008',name:'Vegetable Patties',category:'Patty',unit:'Piece',price:0,stock:0,status:'Active'},{id:'P009',name:'Chapati Burger Rolls',category:'Bakery',unit:'Piece',price:0,stock:0,status:'Active'}],customers:[],orders:[],wholesale:[],marketing:[],production:[],inventory:[],deliveries:[],drivers:[],vehicles:[],transactions:[],branches:['Tegeta Kibahaoni','Bunju','Kijitonyama'],settings:{businessName:'MAI FOOD PROCESSING',phone:BUSINESS_PHONE,instagram:'@maifoodprocessing',currency:'TSh',mapsKey:''}};
 let db=loadDB(),current='dashboard',editing=null,formModule=null,map=null,geocoder=null,directionsService=null,directionsRenderer=null,markers=[];
-function loadDB(){try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));return saved?{...structuredClone(emptyDB),...saved,settings:{...emptyDB.settings,...(saved.settings||{})}}:structuredClone(emptyDB)}catch(e){return structuredClone(emptyDB)}}
+
+function loadDB(){
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem(STORAGE_KEY) || 'null'
+    );
+
+    if (!saved) {
+      return JSON.parse(JSON.stringify(emptyDB));
+    }
+
+    return {
+      ...JSON.parse(JSON.stringify(emptyDB)),
+      ...saved,
+      settings: {
+        ...emptyDB.settings,
+        ...(saved.settings || {})
+      }
+    };
+
+  } catch(e) {
+    console.error('Database loading error:', e);
+    return JSON.parse(JSON.stringify(emptyDB));
+  }
+}
+
 function saveDB(){localStorage.setItem(STORAGE_KEY,JSON.stringify(db))}
 function id(prefix){return prefix+'-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,5).toUpperCase()}
 function money(v){return new Intl.NumberFormat('en-TZ',{style:'currency',currency:'TZS',maximumFractionDigits:0}).format(Number(v)||0)}
